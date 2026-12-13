@@ -1,0 +1,45 @@
+tap "nikitabobko/tap"
+# Resource monitor. C++ version and continuation of bashtop and bpytop
+brew "btop"
+# Deep clean and optimize your Mac
+brew "mole"
+# Ambitious Vim-fork focused on extensibility and agility
+brew "neovim"
+# Create, run, and share large language models (LLMs)
+brew "ollama"
+# Rsync for cloud storage
+brew "rclone"
+# Fish-like fast/unobtrusive autosuggestions for zsh
+brew "zsh-autosuggestions"
+# Fish shell like syntax highlighting for zsh
+brew "zsh-syntax-highlighting"
+# Free video downloader
+cask "4k-video-downloader+"
+# AeroSpace is an i3-like tiling window manager for macOS
+cask "nikitabobko/tap/aerospace", trusted: true
+# Memory training application
+cask "anki"
+# File manager
+cask "bloom"
+# Multi-platform client-side cloud file encryption tool
+cask "cryptomator"
+# Client for the Dropbox cloud storage service
+cask "dropbox"
+# Web browser focusing on privacy
+cask "duckduckgo"
+# Web browser
+cask "firefox"
+# Terminal emulator that uses platform-native UI and GPU acceleration
+cask "ghostty"
+# Customise mouse behavior
+cask "linearmouse"
+# AI chat and coding agent
+cask "mistral-vibe-app"
+# Unofficial desktop client for F1 TV
+cask "multiviewer"
+# Knowledge base that works on top of a local folder of plain text Markdown files
+cask "obsidian"
+# VPN client focusing on security
+cask "protonvpn"
+# Multimedia player
+cask "vlc"
