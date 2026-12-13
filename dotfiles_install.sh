@@ -60,6 +60,54 @@ else
   echo "[AeroSpace] Skipped (no backup found)."
 fi
 
+# ----------------------------------------
+# zsh (~/.zshrc)
+# ----------------------------------------
+
+ZSH_SRC="$DOTFILES/zsh/zshrc"
+ZSHRC="$HOME/.zshrc"
+
+if [ -f "$ZSH_SRC" ]; then
+  echo "[zsh] Installing .zshrc..."
+  backup_existing "$ZSHRC"
+  cp "$ZSH_SRC" "$ZSHRC"
+else
+  echo "[zsh] No backed-up .zshrc found, keeping current one."
+  touch "$ZSHRC"
+fi
+
+# ----------------------------------------
+# zsh plugins (brew: zsh-autosuggestions, zsh-syntax-highlighting)
+# ----------------------------------------
+
+BREW_PREFIX="$(brew --prefix)"
+
+AUTOSUGG="$BREW_PREFIX/share/zsh-autosuggestions/zsh-autosuggestions.zsh"
+SYNTAX="$BREW_PREFIX/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh"
+
+add_line() {
+  local line="$1"
+  if ! grep -qF "$line" "$ZSHRC" 2>/dev/null; then
+    echo "$line" >> "$ZSHRC"
+  fi
+}
+
+echo "[zsh] Setting up plugins..."
+
+if [ -f "$AUTOSUGG" ]; then
+  add_line 'source $(brew --prefix)/share/zsh-autosuggestions/zsh-autosuggestions.zsh'
+else
+  echo "[zsh] Warning: zsh-autosuggestions not found. Run: brew install zsh-autosuggestions"
+fi
+
+# NOTE: zsh-syntax-highlighting must be sourced at the END of .zshrc.
+if [ -f "$SYNTAX" ]; then
+  add_line 'source $(brew --prefix)/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh'
+else
+  echo "[zsh] Warning: zsh-syntax-highlighting not found. Run: brew install zsh-syntax-highlighting"
+fi
+
 echo ""
 echo "=== Installation Complete ==="
 echo "설정 적용을 위해 실행 중인 앱은 재시작하세요."
+echo "터미널을 새로 열거나 'exec zsh'를 실행하세요."
