@@ -19,7 +19,7 @@ if [ -d "$GHOSTTY_SRC" ]; then
   echo "[Ghostty] Backing up..."
   rm -rf "$GHOSTTY_DST"
   mkdir -p "$GHOSTTY_DST"
-  cp -R "$GHOSTTY_SRC/"* "$GHOSTTY_DST/" 2>/dev/null || true
+  cp -R "$GHOSTTY_SRC/"* "$GHOSTTY_DST" 2>/dev/null || true
 else
   echo "[Ghostty] Config not found."
 fi
@@ -52,6 +52,21 @@ if [ -f "$AERO_SRC" ]; then
   cp "$AERO_SRC" "$AERO_DST"
 else
   echo "[AeroSpace] Config not found."
+fi
+
+# ----------------------------------------
+# zsh (~/.zshrc)
+# ----------------------------------------
+
+ZSH_SRC="$HOME/.zshrc"
+ZSH_DST="$DOTFILES/zsh/zshrc"
+
+if [ -f "$ZSH_SRC" ]; then
+  echo "[zsh] Backing up..."
+  mkdir -p "$DOTFILES/zsh"
+  cp "$ZSH_SRC" "$ZSH_DST"
+else
+  echo "[zsh] Config not found."
 fi
 
 echo ""
